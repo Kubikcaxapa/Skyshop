@@ -25,21 +25,29 @@ public class ProductBasket {
         return total;
     }
 
-    public void printBasket() {
-        int total = 0;
+    public int getSpecialProductsCount() {
         int count = 0;
-        for (Product i : products) {
-            if (i != null) {
-                System.out.println(i.getName() + ":" + i.getPrice());
-                total = total + i.getPrice();
+        for (Product product : products) {
+            if (product != null && product.isSpecial()) {
                 count++;
             }
         }
-        if (count == 0) {
-            System.out.println("В корзине пусто");
-        } else {
-            System.out.println("Итого: " + total);
+        return count;
+    }
+
+    public void printBasket() {
+        boolean empty = true;
+        for (Product product : products) {
+            if (product != null) {
+                System.out.println(product.toString());
+                empty = false;
+            }
         }
+        if (empty) {
+            System.out.println("В корзине пусто");
+        }
+        System.out.println("Итого: " + getTotalPrice());
+        System.out.println("Специальных товаров: " + getSpecialProductsCount());
     }
 
     public boolean containsProduct(String name) {
